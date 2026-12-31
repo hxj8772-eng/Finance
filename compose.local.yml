@@ -1,0 +1,24 @@
+# 本机学习环境：避开 EchoMind 使用的端口，并加载当前项目的源码。
+services:
+  api:
+    image: financebench-local:verified
+    pull_policy: never
+    ports: !override
+      - "127.0.0.1:18000:8000"
+    environment:
+      FORCE_DEEPSEEK_ONLY: "true"
+      HF_HOME: /app/data/hf-model-cache
+      LANGCHAIN_TRACING_V2: "false"
+      LANGSMITH_TRACING: "false"
+    volumes:
+      - ./src:/app/src:ro
+  qdrant:
+    ports: !override
+      - "127.0.0.1:16333:6333"
+      - "127.0.0.1:16334:6334"
+  postgres:
+    ports: !override
+      - "127.0.0.1:15432:5432"
+  redis:
+    ports: !override
+      - "127.0.0.1:16380:6379"
